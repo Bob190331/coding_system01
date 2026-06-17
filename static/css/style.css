@@ -1,0 +1,699 @@
+/* ==========================================================================
+   CSS Reset & Base variables
+   ========================================================================== */
+:root {
+    --bg-dark: #0b071e;
+    --text-light: #ffffff;
+    --text-muted: #b3b0c2;
+    --accent-gold: #f5af19;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-border-hover: rgba(255, 255, 255, 0.25);
+    --transition-speed: 0.3s;
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ==========================================================================
+   Stars Background Effect
+   ========================================================================== */
+.stars, .twinkling, .nebula {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: -2;
+}
+
+.stars {
+    background: #000 url('https://i.imgur.com/B1bL1wH.png') repeat top center;
+    opacity: 0.4;
+}
+
+.twinkling {
+    background: transparent url('https://i.imgur.com/aC3N07z.png') repeat top center;
+    z-index: -1;
+    animation: move-twink-back 200s linear infinite;
+    opacity: 0.5;
+}
+
+.nebula {
+    background: radial-gradient(circle at 80% 20%, rgba(71, 118, 230, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(142, 84, 233, 0.15) 0%, transparent 50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes move-twink-back {
+    from { background-position: 0 0; }
+    to { background-position: -10000px 5000px; }
+}
+
+/* ==========================================================================
+   Layout Containers
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    z-index: 1;
+    position: relative;
+}
+
+/* ==========================================================================
+   Typography & Glows
+   ========================================================================== */
+.glow-text {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 4px;
+    background: linear-gradient(to right, #ffffff, #cfb7eb, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(182, 115, 224, 0.3);
+    margin-bottom: 10px;
+    animation: header-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes header-glow {
+    from {
+        text-shadow: 0 0 20px rgba(182, 115, 224, 0.2);
+    }
+    to {
+        text-shadow: 0 0 35px rgba(182, 115, 224, 0.5), 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.header-divider {
+    text-align: center;
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    letter-spacing: 10px;
+    opacity: 0.7;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    letter-spacing: 1.5px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--accent-gold);
+}
+
+.text-center {
+    text-align: center;
+    display: block;
+}
+.text-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ==========================================================================
+   Cards (Glassmorphism)
+   ========================================================================== */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    transition: transform var(--transition-speed) cubic-bezier(0.25, 0.8, 0.25, 1),
+                border-color var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease;
+}
+
+/* ==========================================================================
+   Birthday Finder
+   ========================================================================== */
+.birthday-finder {
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+    text-align: center;
+}
+
+.birthday-finder .section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.finder-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+}
+
+.cosmic-input {
+    width: 100%;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    border-radius: 50px;
+    color: var(--text-light);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease;
+    text-align: center;
+}
+
+.cosmic-input:focus {
+    border-color: rgba(182, 115, 224, 0.6);
+    box-shadow: 0 0 15px rgba(182, 115, 224, 0.4);
+}
+
+.input-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+.cosmic-btn {
+    background: linear-gradient(135deg, #6441a5, #2a0845);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease;
+    text-decoration: none;
+}
+
+.cosmic-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(100, 65, 165, 0.5);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cosmic-btn:active {
+    transform: translateY(1px);
+}
+
+.btn-arrow {
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    animation: star-sparkle 1.5s infinite alternate;
+}
+
+@keyframes star-sparkle {
+    0% { opacity: 0.3; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ==========================================================================
+   Alerts / Flash Messages
+   ========================================================================== */
+.alert-container {
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+}
+
+.alert {
+    background: rgba(220, 53, 69, 0.15);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #ff8b94;
+}
+
+.alert-icon {
+    color: #ff3344;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   Zodiac Cards Grid
+   ========================================================================== */
+.grid-section {
+    margin-top: 40px;
+}
+
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.zodiac-card {
+    position: relative;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-decoration: none;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform var(--transition-speed) cubic-bezier(0.25, 0.8, 0.25, 1),
+                border-color var(--transition-speed) ease;
+}
+
+.zodiac-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--sign-theme);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.zodiac-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--card-border-hover);
+    box-shadow: 0 15px 40px var(--sign-shadow);
+}
+
+.zodiac-card:hover::before {
+    opacity: 0.05;
+}
+
+.zodiac-symbol {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    background: var(--sign-theme);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+    transition: transform var(--transition-speed) ease;
+}
+
+.zodiac-card:hover .zodiac-symbol {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.zodiac-name-ja {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.zodiac-name-en {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.zodiac-date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   Fortune Details Page (fortune.html)
+   ========================================================================== */
+.nav-back {
+    margin-bottom: 30px;
+}
+
+.back-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color var(--transition-speed) ease;
+}
+
+.back-link:hover {
+    color: var(--text-light);
+}
+
+.back-link .arrow {
+    transition: transform var(--transition-speed) ease;
+}
+
+.back-link:hover .arrow {
+    transform: translateX(-4px);
+}
+
+.fortune-details-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Fortune Hero Card */
+.fortune-hero {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 50px 30px;
+}
+
+.hero-symbol-wrapper {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px auto;
+}
+
+.hero-symbol {
+    font-size: 4rem;
+    color: #fff;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.hero-title-en {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 5px;
+    letter-spacing: 3px;
+}
+
+.hero-date-range {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.fortune-date {
+    font-size: 0.95rem;
+    color: var(--accent-gold);
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    background: rgba(245, 175, 25, 0.1);
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 30px;
+    border: 1px solid rgba(245, 175, 25, 0.2);
+}
+
+.overall-rating-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.rating-label {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+
+.stars-rating {
+    display: flex;
+    gap: 5px;
+}
+
+.star-icon {
+    font-size: 1.8rem;
+}
+
+.star-icon.filled {
+    color: var(--accent-gold);
+    text-shadow: 0 0 10px rgba(245, 175, 25, 0.6);
+}
+
+.star-icon.empty {
+    color: rgba(255, 255, 255, 0.15);
+}
+
+.overall-text-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 30px;
+}
+
+.overall-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #e4e2ed;
+    letter-spacing: 1px;
+}
+
+/* Detailed Grid */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.detail-icon {
+    font-size: 2.2rem;
+}
+
+.detail-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detail-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.stars-rating.small .star-icon {
+    font-size: 1rem;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--accent-shadow);
+}
+
+.detail-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* Lucky Items Card */
+.lucky-card {
+    text-align: center;
+}
+
+.lucky-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.lucky-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.lucky-item-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.lucky-icon-bg {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lucky-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.lucky-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.font-highlight {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Bottom Actions */
+.bottom-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.action-btn {
+    min-width: 250px;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 15px;
+    }
+    .glow-text {
+        font-size: 2.2rem;
+    }
+    .subtitle {
+        font-size: 0.95rem;
+    }
+    .section-title {
+        font-size: 1.3rem;
+    }
+    .zodiac-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+    }
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+    .fortune-hero {
+        padding: 35px 20px;
+    }
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    .overall-text {
+        font-size: 1.1rem;
+    }
+}

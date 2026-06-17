@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ sign.name_ja }}の今日の運勢 - Celestial Horoscope</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        :root {
+            --accent-gradient: {{ sign.gradient }};
+            --accent-shadow: {{ sign.shadow }};
+        }
+        body {
+            /* Ambient background glow of the zodiac sign's color */
+            background: radial-gradient(circle at 50% 0%, {{ sign.shadow }} 0%, #0b071e 60%);
+        }
+    </style>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ sign.symbol }}</text></svg>">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div class="container">
+        <!-- Back Navigation -->
+        <div class="nav-back">
+            <a href="{{ url_for('index') }}" class="back-link">
+                <span class="arrow">←</span> 占いトップに戻る
+            </a>
+        </div>
+
+        <!-- Fortune Card -->
+        <main class="fortune-details-container">
+            <!-- Zodiac Hero -->
+            <div class="fortune-hero card">
+                <div class="hero-glow" style="background: {{ sign.gradient }}; opacity: 0.15; filter: blur(50px); position: absolute; top:0; left:0; right:0; bottom:0; z-index:-1; border-radius: inherit;"></div>
+                <div class="hero-symbol-wrapper" style="background: {{ sign.gradient }}; box-shadow: 0 10px 30px {{ sign.shadow }}">
+                    <span class="hero-symbol">{{ sign.symbol }}</span>
+                </div>
+                <h1 class="hero-title">{{ sign.name_ja }} <span class="hero-title-en">{{ sign.name_en }}</span></h1>
+                <p class="hero-date-range">{{ sign.date_range }}</p>
+                <div class="fortune-date">運勢の対象日: {{ today }}</div>
+                
+                <!-- Overall Luck Stars -->
+                <div class="overall-rating-box">
+                    <span class="rating-label">総合運</span>
+                    <div class="stars-rating">
+                        {% for i in range(5) %}
+                            {% if i < fortune.overall_rating %}
+                                <span class="star-icon filled">★</span>
+                            {% else %}
+                                <span class="star-icon empty">☆</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="overall-text-wrapper">
+                    <p class="overall-text">{{ fortune.overall_text }}</p>
+                </div>
+            </div>
+
+            <!-- Detailed Categories Grid -->
+            <div class="details-grid">
+                <!-- Love Luck Card -->
+                <div class="detail-card card">
+                    <div class="detail-header">
+                        <span class="detail-icon">💖</span>
+                        <div class="detail-title-group">
+                            <h3 class="detail-title">恋愛運</h3>
+                            <div class="stars-rating small">
+                                {% for i in range(5) %}
+                                    {% if i < fortune.love_rating %}
+                                        <span class="star-icon filled small">★</span>
+                                    {% else %}
+                                        <span class="star-icon empty small">☆</span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: {{ fortune.love_rating * 20 }}%; background: {{ sign.gradient }}"></div>
+                    </div>
+                    <p class="detail-text">{{ fortune.love_text }}</p>
+                </div>
+
+                <!-- Work Luck Card -->
+                <div class="detail-card card">
+                    <div class="detail-header">
+                        <span class="detail-icon">💼</span>
+                        <div class="detail-title-group">
+                            <h3 class="detail-title">仕事運</h3>
+                            <div class="stars-rating small">
+                                {% for i in range(5) %}
+                                    {% if i < fortune.work_rating %}
+                                        <span class="star-icon filled small">★</span>
+                                    {% else %}
+                                        <span class="star-icon empty small">☆</span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: {{ fortune.work_rating * 20 }}%; background: {{ sign.gradient }}"></div>
+                    </div>
+                    <p class="detail-text">{{ fortune.work_text }}</p>
+                </div>
+
+                <!-- Money Luck Card -->
+                <div class="detail-card card">
+                    <div class="detail-header">
+                        <span class="detail-icon">🪙</span>
+                        <div class="detail-title-group">
+                            <h3 class="detail-title">金運</h3>
+                            <div class="stars-rating small">
+                                {% for i in range(5) %}
+                                    {% if i < fortune.money_rating %}
+                                        <span class="star-icon filled small">★</span>
+                                    {% else %}
+                                        <span class="star-icon empty small">☆</span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: {{ fortune.money_rating * 20 }}%; background: {{ sign.gradient }}"></div>
+                    </div>
+                    <p class="detail-text">{{ fortune.money_text }}</p>
+                </div>
+
+                <!-- Health Luck Card -->
+                <div class="detail-card card">
+                    <div class="detail-header">
+                        <span class="detail-icon">🌱</span>
+                        <div class="detail-title-group">
+                            <h3 class="detail-title">健康運</h3>
+                            <div class="stars-rating small">
+                                {% for i in range(5) %}
+                                    {% if i < fortune.health_rating %}
+                                        <span class="star-icon filled small">★</span>
+                                    {% else %}
+                                        <span class="star-icon empty small">☆</span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: {{ fortune.health_rating * 20 }}%; background: {{ sign.gradient }}"></div>
+                    </div>
+                    <p class="detail-text">日頃の疲れを癒やすのにちょうどよい日。無理せずリフレッシュを優先しましょう。</p>
+                </div>
+            </div>
+
+            <!-- Lucky Items Card -->
+            <div class="lucky-card card">
+                <h2 class="lucky-title">今日のラッキーアイテム</h2>
+                <div class="lucky-items-grid">
+                    <div class="lucky-item-box">
+                        <div class="lucky-icon-bg">🎨</div>
+                        <span class="lucky-label">ラッキーカラー</span>
+                        <span class="lucky-value font-highlight">{{ fortune.lucky_color }}</span>
+                    </div>
+                    <div class="lucky-item-box">
+                        <div class="lucky-icon-bg">🗝️</div>
+                        <span class="lucky-label">ラッキーアイテム</span>
+                        <span class="lucky-value font-highlight">{{ fortune.lucky_item }}</span>
+                    </div>
+                    <div class="lucky-item-box">
+                        <div class="lucky-icon-bg">🔮</div>
+                        <span class="lucky-label">ラッキーナンバー</span>
+                        <span class="lucky-value font-highlight">{{ fortune.lucky_number }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Retake Button -->
+            <div class="bottom-actions">
+                <a href="{{ url_for('index') }}" class="cosmic-btn action-btn">
+                    <span>別の星座も占う</span>
+                    <span class="btn-arrow">✦</span>
+                </a>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Celestial Horoscope. Powered by Cosmic Stars.</p>
+        </footer>
+    </div>
+</body>
+</html>

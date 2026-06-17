@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestial Horoscope - 今日の12星座占い</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+</head>
+<body>
+    <!-- Background Star Effect -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    <div class="nebula"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="glow-text">Celestial Horoscope</h1>
+            <p class="subtitle">宇宙の星々が紡ぎ出す、あなたの今日の運勢</p>
+            <div class="header-divider">✦ ✦ ✦</div>
+        </header>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alert-container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            <span class="alert-icon">✦</span>
+                            <span class="alert-text">{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Birthday Finder Section -->
+        <section class="birthday-finder card">
+            <h2 class="section-title">誕生日からあなたの星座を占う</h2>
+            <form action="{{ url_for('calculate') }}" method="POST" class="finder-form">
+                <div class="input-wrapper">
+                    <input type="date" name="birthday" required class="cosmic-input">
+                    <label class="input-label">生年月日を選択</label>
+                </div>
+                <button type="submit" class="cosmic-btn">
+                    <span>運勢を占う</span>
+                    <span class="btn-arrow">✦</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Zodiac Grid Title -->
+        <section class="grid-section">
+            <h2 class="section-title text-center">12星座から選ぶ</h2>
+            
+            <div class="zodiac-grid">
+                {% for key, value in signs.items() %}
+                    <a href="{{ url_for('fortune', sign_id=key) }}" class="zodiac-card" style="--sign-theme: {{ value.gradient }}; --sign-shadow: {{ value.shadow }}">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <span class="zodiac-symbol">{{ value.symbol }}</span>
+                            <h3 class="zodiac-name-ja">{{ value.name_ja }}</h3>
+                            <span class="zodiac-name-en">{{ value.name_en }}</span>
+                            <span class="zodiac-date">{{ value.date_range }}</span>
+                        </div>
+                        <div class="card-border"></div>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Celestial Horoscope. Powered by Cosmic Stars.</p>
+        </footer>
+    </div>
+</body>
+</html>
