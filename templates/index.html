@@ -7,7 +7,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
@@ -23,7 +23,7 @@
         <header class="header">
             <h1 class="glow-text">Celestial Horoscope</h1>
             <p class="subtitle">宇宙の星々が紡ぎ出す、あなたの今日の運勢</p>
-            <div class="header-divider">✦ ✦ ✦</div>
+            <div class="header-divider">✨ 🎀 ✨</div>
         </header>
 
         <!-- Flash Messages -->
@@ -42,14 +42,25 @@
 
         <!-- Birthday Finder Section -->
         <section class="birthday-finder card">
-            <h2 class="section-title">誕生日からあなたの星座を占う</h2>
+            <h2 class="section-title">誕生日と血液型から占う</h2>
             <form action="{{ url_for('calculate') }}" method="POST" class="finder-form">
-                <div class="input-wrapper">
-                    <input type="date" name="birthday" required class="cosmic-input">
-                    <label class="input-label">生年月日を選択</label>
+                <div class="form-inputs-row">
+                    <div class="input-wrapper">
+                        <input type="date" name="birthday" required class="cosmic-input">
+                        <label class="input-label">生年月日を選択</label>
+                    </div>
+                    <div class="input-wrapper">
+                        <select name="blood_type" required class="cosmic-input cute-select">
+                            <option value="A">A型</option>
+                            <option value="B">B型</option>
+                            <option value="O">O型</option>
+                            <option value="AB">AB型</option>
+                        </select>
+                        <label class="input-label">血液型を選択</label>
+                    </div>
                 </div>
                 <button type="submit" class="cosmic-btn">
-                    <span>運勢を占う</span>
+                    <span>ふたつの要素で占う</span>
                     <span class="btn-arrow">✦</span>
                 </button>
             </form>
@@ -59,9 +70,27 @@
         <section class="grid-section">
             <h2 class="section-title text-center">12星座から選ぶ</h2>
             
+            <!-- Blood Type Selector Bar -->
+            <div class="blood-type-selector-card card">
+                <span class="blood-selector-title">🧸 あなたの血液型は？</span>
+                <div class="blood-pills">
+                    <input type="radio" id="blood-a" name="global-blood" value="A" checked>
+                    <label for="blood-a" class="blood-pill-label">A型</label>
+                    
+                    <input type="radio" id="blood-b" name="global-blood" value="B">
+                    <label for="blood-b" class="blood-pill-label">B型</label>
+                    
+                    <input type="radio" id="blood-o" name="global-blood" value="O">
+                    <label for="blood-o" class="blood-pill-label">O型</label>
+                    
+                    <input type="radio" id="blood-ab" name="global-blood" value="AB">
+                    <label for="blood-ab" class="blood-pill-label">AB型</label>
+                </div>
+            </div>
+            
             <div class="zodiac-grid">
                 {% for key, value in signs.items() %}
-                    <a href="{{ url_for('fortune', sign_id=key) }}" class="zodiac-card" style="--sign-theme: {{ value.gradient }}; --sign-shadow: {{ value.shadow }}">
+                    <a href="{{ url_for('fortune', sign_id=key, blood_type='A') }}" class="zodiac-card" data-base-href="/fortune/{{ key }}" style="--sign-theme: {{ value.gradient }}; --sign-shadow: {{ value.shadow }}">
                         <div class="card-glow"></div>
                         <div class="card-content">
                             <span class="zodiac-symbol">{{ value.symbol }}</span>
@@ -80,5 +109,26 @@
             <p>&copy; 2026 Celestial Horoscope. Powered by Cosmic Stars.</p>
         </footer>
     </div>
+
+    <!-- JavaScript to update zodiac card links dynamically -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const bloodInputs = document.querySelectorAll('input[name="global-blood"]');
+            const zodiacCards = document.querySelectorAll('.zodiac-card');
+            
+            function updateZodiacLinks(bloodType) {
+                zodiacCards.forEach(card => {
+                    const baseHref = card.getAttribute('data-base-href');
+                    card.setAttribute('href', `${baseHref}/${bloodType}`);
+                });
+            }
+            
+            bloodInputs.forEach(input => {
+                input.addEventListener('change', function(e) {
+                    updateZodiacLinks(e.target.value);
+                });
+            });
+        });
+    </script>
 </body>
 </html>

@@ -7,7 +7,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
@@ -17,7 +17,7 @@
         }
         body {
             /* Ambient background glow of the zodiac sign's color */
-            background: radial-gradient(circle at 50% 0%, {{ sign.shadow }} 0%, #0b071e 60%);
+            background: radial-gradient(circle at 50% 0%, {{ sign.shadow }} 0%, #fff5f8 70%);
         }
     </style>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ sign.symbol }}</text></svg>">
@@ -44,6 +44,14 @@
                 </div>
                 <h1 class="hero-title">{{ sign.name_ja }} <span class="hero-title-en">{{ sign.name_en }}</span></h1>
                 <p class="hero-date-range">{{ sign.date_range }}</p>
+                
+                <!-- Combo badge -->
+                <div class="combo-badge-container">
+                    <span class="combo-badge sign-badge">{{ sign.name_ja }}</span>
+                    <span class="combo-divider">×</span>
+                    <span class="combo-badge blood-badge">{{ blood_type }}型</span>
+                </div>
+                
                 <div class="fortune-date">運勢の対象日: {{ today }}</div>
                 
                 <!-- Overall Luck Stars -->
@@ -61,6 +69,12 @@
                 </div>
 
                 <div class="overall-text-wrapper">
+                    <!-- Special combo text -->
+                    <div class="combo-intro-box">
+                        <span class="combo-intro-tag">✨ 星座×血液型 コラボ解説</span>
+                        <p class="combo-intro-text">{{ fortune.combination_text }}</p>
+                    </div>
+                    
                     <p class="overall-text">{{ fortune.overall_text }}</p>
                 </div>
             </div>
